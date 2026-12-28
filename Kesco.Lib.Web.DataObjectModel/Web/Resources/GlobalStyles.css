@@ -1,0 +1,140 @@
+BODY {x:y;FONT-SIZE: 8pt; FONT-FAMILY: Verdana; overflow:auto;}
+.bgMain {background-color: #efefef;}
+A {COLOR: black;text-decoration: none;}
+A:hover {COLOR: blue;text-decoration: underline;}
+.lnkbtn {COLOR: blue}
+a.notification { color:red; }
+
+.Grid8 TABLE	{border-top: darkgray 1px solid;	border-left: darkgray 1px solid;}
+.Grid8 TD		{border-bottom: darkgray 1px solid;	border-right: darkgray 1px solid;}
+.Grid8 TH		{border-right: darkgray 1px solid;	border-bottom: darkgray 1px solid;}
+
+.GridHeader		{text-align: center;BACKGROUND-COLOR: #629ed0;}
+.GridHeader A		{color:black;text-decoration: underline;}
+.GridHeader A:hover	{color:blue;text-decoration: underline;}
+
+.GridItem{background-color: white;}
+.GridItemA{background-color: ghostwhite;}
+
+.v3inp
+{
+font-family: Verdana;
+font-size:8pt;
+width:100%;
+border-top: 1px solid gray;
+border-bottom: 1px solid gray;
+border-left: 1px solid gray;
+border-right: 1px solid gray;
+}
+
+	.scroll-table { OVERFLOW: auto;  }
+	.scroll-table TR.fixed { Z-INDEX: 10; POSITION: relative; TOP: expression(this.parentElement.parentElement.parentElement.scrollTop) }
+	.scroll-table TD.fixed { LEFT: expression(this.parentElement.parentElement.parentElement.parentElement.scrollLeft); POSITION: relative }
+	.rightBorderFixed { BORDER-RIGHT: darkgray thin inset; BORDER-BOTTOM: darkgray 1px solid }
+	.borderBottomRight { BORDER-RIGHT: darkgray 1px solid; BORDER-BOTTOM: darkgray 1px solid }
+	.backGroundFixed { BORDER-BOTTOM: darkgray 1px solid; BACKGROUND-COLOR: aliceblue }
+	.backGroundHeader { COLOR: #ffffff; BACKGROUND-COLOR: royalblue }
+	.tableCellsBorder { BORDER-COLLAPSE: collapse }
+
+.v3ctrl td {margin:0px;padding:0px;}
+
+
+.HMnu0 
+{
+	padding-top:2pt;
+	padding-bottom:3pt;
+	padding-left:1pt;
+	padding-right:1pt;
+	border-bottom:solid 1px Gray; 
+}
+
+.HMnu0 .Item A:HOVER
+{
+	color:Black;
+}
+
+.HMnu0 .Item
+{
+	font-weight:normal;
+	text-decoration:none;
+	background: #DCDCDC;
+	color :Gray;
+	
+	border:solid 1px Gray; 
+	
+	padding-left:6pt;
+	padding-right:6pt;	
+	padding-top:1pt;
+	padding-bottom:1pt;
+	
+}
+
+.HMnu0 .CurItem
+{
+	font-weight:bold;
+	text-decoration:none;
+	color:Black;
+	background: #F5F5F5;
+	
+	border-top:solid 1px Gray; 
+	border-left:solid 1px Gray; 
+	border-right:solid 1px Gray; 
+	
+	padding-left:6pt;
+	padding-right:6pt;
+	padding-top:1pt;
+	padding-bottom:4pt;	
+}
+
+
+.pager
+{
+	padding-right: 4px;
+	padding-left: 4px;
+	padding-bottom: 4px;
+	padding-top: 4px;
+	background-color: #dedede;
+}
+.pager A:hover
+{
+	border-right: #996600 1px solid;
+	padding-right: 8px;
+	border-top: #996600 1px solid;
+	padding-left: 8px;
+	padding-bottom: 2px;
+	border-left: #996600 1px solid;
+	color: #000000;
+	padding-top: 2px;
+	border-bottom: #996600 1px solid;
+	background-color: sandybrown;
+	text-decoration: none;
+}
+.pager A
+{
+	border-right: moccasin 1px solid;
+	padding-right: 8px;
+	border-top: moccasin 1px solid;
+	padding-left: 8px;
+	padding-bottom: 2px;
+	border-left: moccasin 1px solid;
+	color: #000000;
+	padding-top: 2px;
+	border-bottom: moccasin 1px solid;
+	background-color: burlywood;
+	text-decoration: none;
+}
+.pager .pager_current
+{
+	border-right: palegreen 1px solid;
+	padding-right: 8px;
+	border-top: palegreen 1px solid;
+	padding-left: 8px;
+	padding-bottom: 2px;
+	border-left: palegreen 1px solid;
+	color: #000000;
+	padding-top: 2px;
+	border-bottom: palegreen 1px solid;
+	background-color: darkseagreen;
+	text-decoration: none;
+}
+

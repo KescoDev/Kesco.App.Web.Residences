@@ -1,0 +1,401 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <LINK href="/STYLES/styles.css" type="text/css" rel="Stylesheet" />
+    <meta charset="UTF-8">
+    <meta http-equiv="cache-control" content="no-cache">
+    <meta http-equiv="expires" content="0">
+    <meta http-equiv="pragma" content="no-cache">
+
+    <style type="text/css" >
+    div.footer {
+  position: absolute;
+  bottom: 10px;
+  middle: 0;
+}
+    </style>
+    
+
+    <script language="javascript">
+
+        function getParameterByName(name) {
+            
+            name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+            var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+            results = regex.exec(location.search);
+
+            var param = "";
+
+            if (results != null) {
+                param = results[1];
+                for (var i = 0; i < 2; i++) {
+                    param = param.replace(/\+/g, " ");
+                    param = decodeURIComponent(param);
+                }
+            }
+            return param;
+
+        }
+
+        function resize(id) {
+
+            var w = windowSize();
+            var widths = w.width-10; 
+            var objD = document.getElementById(id);
+
+            if (objD) 
+                objD.style.width = widths + "px";
+
+            setWindowHeight();
+                        
+        }
+
+        function setWindowHeight() {
+
+            var objBtn = document.getElementById("btnSave");
+
+            if (objBtn) {
+                var w = getOffset(objBtn);
+                window.dialogHeight = (w.top + 30) + "px";
+            }
+                    
+        }
+
+        function getOffset(elem) {
+          
+            if (elem.getBoundingClientRect) {          
+                return getOffsetRect(elem)          
+            } else {          
+                return getOffsetSum(elem)
+            }    
+                  
+        }
+        
+        function getOffsetSum(elem) {
+
+            var top = 0, left = 0;
+            while (elem) {
+
+                top = top + parseFloat(elem.offsetTop);
+                left = left + parseFloat(elem.offsetLeft);
+                elem = elem.offsetParent;
+                
+            }
+            return { top: Math.round(top), left: Math.round(left) };            
+        }
+
+
+        function getOffsetRect(elem) {
+
+            var box = elem.getBoundingClientRect();
+            var body = document.body;
+            var docElem = document.documentElement;
+            var scrollTop = window.pageYOffset || docElem.scrollTop || body.scrollTop;
+
+            var scrollLeft = window.pageXOffset || docElem.scrollLeft || body.scrollLeft;
+            var clientTop = docElem.clientTop || body.clientTop || 0;
+            var clientLeft = docElem.clientLeft || body.clientLeft || 0;
+            var top = box.top + scrollTop - clientTop;
+            var left = box.left + scrollLeft - clientLeft;
+
+            return { top: Math.round(top), left: Math.round(left) };
+            
+        }
+
+        function windowSize() {
+
+            var w = window,
+            d = document,
+            e = d.documentElement,
+            g = d.getElementsByTagName('body')[0],
+            x = w.innerWidth || e.clientWidth || g.clientWidth,
+            y = w.innerHeight || e.clientHeight || g.clientHeight;
+
+            return { width: x, height: y }; 
+        } 
+
+    </script>
+</head>
+<body>
+    <p id="txtHeader"></p>    
+    <table border="1" style="BORDER-COLLAPSE: collapse; margin-bottom:10px;width:300px" id="tblMain">
+         <tr id="tr0">                        
+            <td><label id="txtNumber"></label></td>
+            <td>
+                <input type="radio" id="ch00" name="ch0" value="0" tabindex="0"/><label id="l00" for="ch00"></label> <br>
+                <input type="radio" id="ch01" name="ch0" value="1" tabindex="1" checked/><label id="l01" for="ch01"></label>
+            </td>
+        </tr>
+        <tr id="tr1">                        
+            <td> <label id="txtDate"></label></td>
+            <td>
+                <input type="radio" id="ch10" name="ch1" value="0" tabindex="2"/><label id="l10" for="ch10"></label> <br>
+                <input type="radio" id="ch11" name="ch1" value="1" tabindex="3" checked/><label id="l11" for="ch11"></label>
+            </td>
+        </tr>
+        <tr id="tr2">                        
+            <td style="width:150px"><label id="txtDescr"></label></td>
+            <td id="td2">              
+            </td>
+        </tr>
+    </table>
+    
+    <div>
+        <button style="width:100px" onclick="Save();" tabindex="8" id="btnSave" ></button>
+        <button style="width:100px" onclick="Close();" tabindex="9" id="btnCancel" ></button>
+    </div>
+</body>
+<script language="javascript">
+
+    var imgData = "";
+    var efData = "";
+
+    ; (function (scope) {
+
+        scope.onresize = function () {
+            resize("tblMain");
+        };
+
+        scope.onload = function () {
+
+            setLocalText();
+
+            var n0 = getParameterByName('n0');
+            var n1 = getParameterByName('n1');
+
+            if (n0 != n1 && n0.length > 0 && n1.length > 0) {
+                fillTDText("l00", n0 + " " + imgData);
+                fillTDText("l01", n1 + " " + efData);
+            }
+            else {
+                var tr0 = document.getElementById("tr0");
+                if (!tr0) return;
+                tr0.style.display = "none";
+            }
+
+            var d0 = getParameterByName('d0');
+            var d1 = getParameterByName('d1');
+
+            if (d0 != d1 && d0.length > 0 && d1.length > 0) {
+                fillTDText("l10", d0 + " " + imgData);
+                fillTDText("l11", d1 + " " + efData);
+            }
+            else {
+                var tr1 = document.getElementById("tr1");
+                if (!tr1) return;
+                tr1.style.display = "none";
+            }
+
+            var descr0 = getParameterByName('descr0');
+            var descr1 = getParameterByName('descr1');
+
+            renderRadioByDescr(descr0, descr1);
+            SetFocusElement("btnSave");
+            resize("tblMain");
+
+        }
+        
+        function setLocalText() {
+
+            var lang = getParameterByName("lang");
+
+            var title;
+            var txtHeader, txtNumber, txtDate, txtDescr;
+
+            var btnSave, btnCancel;
+
+            switch (lang) {
+
+                case "ru":
+                    title = 'Выберите данные для сохранения';
+                    txtHeader = 'Выберите данные, которые будут сохранены вместе с электронной формой документа:';
+                    txtNumber = 'Номер документа:';
+                    txtDate = 'Дата документа:';
+                    txtDescr = 'Описание документа в Архиве:';
+
+                    btnSave = 'Сохранить';
+                    btnCancel = 'Отмена';
+
+                    imgData = 'из изображения документа';
+                    efData = 'из электронной формы';
+                    break;
+                case "et":
+                    title = 'Valige andmed saasta';
+                    txtHeader = 'Valige andmed, mida hoitakse koos elektroonilisel kujul dokumendi:';
+                    txtNumber = 'Dokumendi number:';
+                    txtDate = 'Dokumendi kuupäev:';
+                    txtDescr = 'Dokumentide kirjeldus DocView:';
+
+                    btnSave = 'Salvesta';
+                    btnCancel = 'Tuhistamine';
+
+                    imgData = 'alates dokumendi pilti';
+                    efData = 'elektroonilisel kujul';
+                    break;
+                default:
+                    title = 'Select the data to save';
+                    txtHeader = 'Select the data that will be stored together with the electronic form of the document:';
+                    txtNumber = 'Document number:';
+                    txtDate = 'Document date:';
+                    txtDescr = 'Description of documents in the DocView:';
+
+                    btnSave = 'Save';
+                    btnCancel = 'Cancel';
+
+                    imgData = 'from the document image';
+                    efData = 'in electronic form';
+                    break;
+            }
+
+            imgData = "<font color='gray'><i>" + imgData + "</i></font>";
+            efData = "<font color='gray'><i>" + efData + "</i></font>";
+
+            document.title = title;
+
+            setElementInnerText("txtHeader", txtHeader);
+            setElementInnerText("txtNumber", txtNumber);
+            setElementInnerText("txtDate", txtDate);
+            setElementInnerText("txtDescr", txtDescr);
+
+            setElementInnerHTML("btnSave", btnSave);
+            setElementInnerHTML("btnCancel", btnCancel);
+
+        }
+
+        function setElementInnerText(id, text){
+
+            var obj = document.getElementById(id);
+             if (obj) obj.innerText = text;
+
+        }
+
+        function setElementInnerHTML(id, text){
+            var obj = document.getElementById(id);
+             if (obj) obj.innerHTML = text;
+
+        }
+
+        function SetFocusElement(id) {
+            var obj = document.getElementById(id);
+
+            if (obj) {
+                setTimeout(function () {
+                    obj.focus();
+                }, 0);
+            }
+
+        }
+
+        function renderRadioByDescr(descr0, descr1) {
+
+            var td = document.getElementById("td2");
+
+            if (!td) return;
+
+            if (descr0.length == 0 || descr1.length == 0) {
+
+                var tr2 = document.getElementById("tr2");
+                if (!tr2) return;
+
+                tr2.style.display = "none";
+                return;
+            }
+
+            AddDocumentRadio(td, "0", descr0, imgData, "4", false);
+            AddDocumentRadio(td, "1", descr1, efData, "5", true);
+            AddDocumentRadio(td, "01", descr0 + " " + descr1, "", "6", false);
+            AddDocumentRadio(td, "10", descr1 + " " + descr0, "", "7", false);
+
+        }
+
+        function AddDocumentRadio(parent, id, text, textAdv, tInx, checked) {
+
+            var r;
+
+            r = document.createElement("input");
+            r.setAttribute("name", "ch2");
+            r.setAttribute("id", "ch2" + id);
+            r.setAttribute("type", "radio");
+            r.setAttribute("value", id);
+
+            var lbl = document.createElement("label");
+            lbl.id = "lbl" + id;
+            lbl.htmlFor = "ch2" + id;
+
+            r.defaultChecked = checked;
+            r.checked = checked;
+            r.tabIndex = tInx;
+
+            var lblText = document.createTextNode(text);
+            lbl.appendChild(lblText);
+
+            parent.appendChild(r);
+            parent.appendChild(lbl);
+            var br = document.createElement("br");
+            parent.appendChild(br);
+
+            if (textAdv != null && textAdv != "")
+                lbl.innerHTML += " " + textAdv;
+
+        }
+
+        function fillTDText(tdId, txt) {
+
+            var objTd = document.getElementById(tdId);
+            if (objTd) objTd.innerHTML = (txt == null || txt.length == 0) ? "" : txt;
+
+        }
+
+    })(window);
+
+
+    function Save() {
+
+        var rVal = "";
+        var radios = "";
+
+
+        var tr = document.getElementById("tr0");
+        if (tr)
+            if (tr.style.display != "none")
+                rVal += "0:" + GetCheckedRadioValue("ch0");
+
+        tr = null; tr = document.getElementById("tr1");
+        if (tr)
+            if (tr.style.display != "none")
+                rVal += (rVal.length > 0 ? ";" : "") + "1:" + GetCheckedRadioValue("ch1");
+
+        tr = null; tr = document.getElementById("tr2");
+        if (tr)
+            if (tr.style.display != "none")
+                rVal += (rVal.length > 0 ? ";" : "") + "2:" + GetCheckedRadioValue("ch2");
+                
+        window.returnValue = rVal;
+        window.opener = this;
+//      alert(window.returnValue);
+        window.close();
+
+    }
+
+    function Close() {
+
+        window.returnValue = "";
+        window.opener = this;       
+        window.close();
+
+    }
+
+    function GetCheckedRadioValue(name) {
+
+        var objs = document.getElementsByName(name);
+
+        for (var i = 0; i < objs.length; i++)
+            if (objs[i].checked)
+                return objs[i].value;
+
+    }
+
+</script>
+</html>

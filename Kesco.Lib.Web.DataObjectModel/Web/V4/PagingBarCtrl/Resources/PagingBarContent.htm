@@ -1,0 +1,50 @@
+<table ID="[CID]" cellSpacing="0" cellPadding="0" style="BORDER-COLLAPSE:collapse" border="0">
+	<tr height="5">
+		<td noWrap id="[CID]_dateCaption" width="1%">[L_CURRENT_PAGE]</td>
+		<td id="[CID]_dateCell">
+			<table cellSpacing="0" cellPadding="0" ID="[CID]_Table2" style="BORDER-COLLAPSE:collapse" border="0">
+				<tr>
+					<td><input class="NormalButtonStyle" title="[L_FIRST_PAGE]" onclick="doSrvCmd('Listener', '[LISTENER]', '[CID]_goFirst');" id="[CID]_btnFirst" name="[CID]_btnFirst" onmouseover="OnPageNavMouseOver();" onmouseout="OnPageNavMouseOut();" type="image" src="/STYLES/PageFirst.gif""></td>
+					<td><input class="NormalButtonStyle" title="[L_PREV_PAGE]" onclick="doSrvCmd('Listener', '[LISTENER]', '[CID]_goPrev');" id="[CID]_btnPrev" name="[CID]_btnPrev"onmouseover="OnPageNavMouseOver();" onmouseout="OnPageNavMouseOut();" type="image" src="/STYLES/PagePrev.gif""></td>
+					<td >[C_CURRENT_NUMB]</td>
+					<td >&nbsp;[L_TOTAL]&nbsp;<span id="[CID]_TotalPages"></span>&nbsp;</td>					
+					<td><input class="NormalButtonStyle" title="[L_NEXT_PAGE]" onclick="doSrvCmd('Listener', '[LISTENER]', '[CID]_goNext');" id="[CID]_btnNext" name="[CID]_btnNext" onmouseover="OnPageNavMouseOver();" onmouseout="OnPageNavMouseOut();" type="image" src="/STYLES/PageNext.gif"></td>
+					<td><input class="NormalButtonStyle" title="[L_LAST_PAGE]" onclick="doSrvCmd('Listener', '[LISTENER]', '[CID]_goLast');" id="[CID]_btnLast" name="[CID]_btnLast" onmouseover="OnPageNavMouseOver();" onmouseout="OnPageNavMouseOut();" type="image" src="/STYLES/PageLast.gif"></td>
+					<td >&nbsp;&nbsp;&nbsp;</td>
+					<td noWrap>[L_ROWS_PER_PAGE]</td>
+					<td >[C_ROWS_PER_PAGE_NUMB]</td>
+				</tr>
+			</table>
+		</td>
+	</tr>
+</table>
+
+<script language="javascript">
+
+var NormalButtonStyle = "NormalButton";
+var HoverButtonStyle = "HoverButton";
+var DisabledButton = "DisabledButton";
+
+function OnPageNavMouseOver(){
+
+	var btn=event.srcElement;
+	if (btn.disabled == false)
+	{
+		btn.className = HoverButtonStyle;
+	}
+}
+
+function OnPageNavMouseOut(){
+	
+	var btn=event.srcElement;		
+	if (btn.disabled == true)
+	{
+		btn.className = DisabledButton;
+	}
+	else
+	{
+		btn.className = NormalButtonStyle;
+	}
+}
+
+</script>

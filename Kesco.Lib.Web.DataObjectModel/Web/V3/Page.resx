@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<root>
+	<!-- 
+    Microsoft ResX Schema 
+    
+    Version 1.3
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">1.3</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1">this is my long string</data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        [base64 mime encoded serialized .NET Framework object]
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        [base64 mime encoded string representing a byte array form of the .NET Framework object]
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used forserialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+	<xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+		<xsd:element name="root" msdata:IsDataSet="true">
+			<xsd:complexType>
+				<xsd:choice maxOccurs="unbounded">
+					<xsd:element name="data">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+								<xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+							<xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+							<xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+						</xsd:complexType>
+					</xsd:element>
+					<xsd:element name="resheader">
+						<xsd:complexType>
+							<xsd:sequence>
+								<xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+							</xsd:sequence>
+							<xsd:attribute name="name" type="xsd:string" use="required" />
+						</xsd:complexType>
+					</xsd:element>
+				</xsd:choice>
+			</xsd:complexType>
+		</xsd:element>
+	</xsd:schema>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>1.3</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=1.0.5000.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=1.0.5000.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="cmdSave">
+		<value>   Save</value>
+	</data>
+	<data name="cmdRefreshDescription">
+		<value>Appearance of the document is updated, warnings under fields compute again. The data are not updated.</value>
+	</data>
+	<data name="cmdRefresh">
+		<value>   Refresh</value>
+	</data>
+	<data name="cmdHelp">
+		<value>   Help</value>
+	</data>
+	<data name="wrnDocumentDateExceedsPaymentDate">
+		<value>Дата документа основания превышает дату оплаты служебной записки</value>
+	</data>
+	<data name="cmdEditText">
+		<value>Text editor</value>
+	</data>
+	<data name="ttRemoveFromList">
+		<value>remove from the list</value>
+	</data>
+	<data name="cmdCopy">
+		<value>Copy</value>
+	</data>
+	<data name="cmdShowText">
+		<value>Preview</value>
+	</data>
+	<data name="cmdCopyTooltip">
+		<value>Create a new document is identical to this</value>
+	</data>
+	<data name="titleSave">
+		<value>Save document</value>
+	</data>
+	<data name="titleHelp">
+		<value>Help</value>
+	</data>
+	<data name="ntf_PaymentDateIsEarlierDocumentDate">
+		<value>payment date is earlier than document's date</value>
+	</data>
+	<data name="ntf_PaymentE">
+		<value>payment is overdue</value>
+	</data>
+	<data name="ntf_NotAvailable">
+		<value>not available</value>
+	</data>
+	<data name="ntf_NotValid">
+		<value>not valid</value>
+	</data>
+	<data name="ntf_NotValidAt">
+		<value>not valid for {0}</value>
+	</data>
+	<data name="ntf_PersonIsNotAvailable">
+		<value>person is unavailable</value>
+	</data>
+	<data name="ntf_PersonIsNotChecked">
+		<value>person is not checked</value>
+	</data>
+	<data name="ntf_PersonCardIsNotAvailable">
+		<value>person's data is not available for {0}</value>
+	</data>
+	<data name="ntf_PersonIsRFResident">
+		<value>person is russian resident</value>
+	</data>
+	<data name="ntf_PersonIsNotRFResident">
+		<value>person is not russian resident</value>
+	</data>
+	<data name="ntf_PersonHasNotShortNameLat">
+		<value>person hasn't english name</value>
+	</data>
+	<data name="ntf_PersonHasNotShortNameRus">
+		<value>person hasn't russian name</value>
+	</data>
+	<data name="ntf_PersonHasNotAddressRus">
+		<value>person hasn't russian address</value>
+	</data>
+	<data name="ntf_PersonHasNotAddressLat">
+		<value>person hasn't english address</value>
+	</data>
+	<data name="ntf_PersonHasNotKpp">
+		<value>person has no KPP</value>
+	</data>
+	<data name="ntf_PersonHasNotInn">
+		<value>person has no INN</value>
+	</data>
+	<data name="ntf_PersonHasNotBik">
+		<value>person has no BIK</value>
+	</data>
+	<data name="ntf_PersonHasNotKs">
+		<value>person has no loro account</value>
+	</data>
+	<data name="ntf_PersonHasNotSwift">
+		<value>person has no SWIFT</value>
+	</data>
+	<data name="ntf_RSIsNotAvailable">
+		<value>person has no settlement account</value>
+	</data>
+	<data name="ntf_RSCurrencyIsNotMatchPaymentCurrency">
+		<value>settlement account currency doesn't match payment currency</value>
+	</data>
+	<data name="ntf_RSCurrencyIsNotMatchSCH">
+		<value>settlement account currency doesn't match document currency</value>
+	</data>
+	<data name="ntf_PolBankIsNotPolRSRasporyaditel">
+		<value>receiver's bank is not administrator of accountбанк получателя не является распорядителем счета</value>
+	</data>
+	<data name="ntf_SmthIsNotMatchSZ">
+		<value>does not match memo</value>
+	</data>
+	<data name="ntf_SmthIsNotMatchDogovor">
+		<value>does not match contract</value>
+	</data>
+  <data name="ntf_PersonNotHasBProject">
+    <value>the person selected is not a holding company</value>
+  </data>
+	<data name="ntf_SmthIsNotMatchPrilozhenie">
+		<value>does not match specification</value>
+	</data>
+	<data name="ntf_SmthIsNotMatchDogovor2">
+		<value>does not correspond to stated in contract</value>
+	</data>
+	<data name="ntf_SmthIsNotMatchPrilozhenie2">
+		<value>does not correspond to stated in specification</value>
+	</data>
+	<data name="ntf_SkladPostavshikIsNotMatch">
+		<value>storehouse does not match supplier</value>
+	</data>
+	<data name="ntf_SkladPlatelschikIsNotMatch">
+		<value>storehouse does not match payer</value>
+	</data>
+	<data name="ntf_BSPostavshikIsNotMatch">
+		<value>bank account does not match supplier</value>
+	</data>
+	<data name="ntf_BSGOIsNotMatch">
+		<value>bank account does not match sender</value>
+	</data>
+	<data name="ntf_BSPlatelschikIsNotMatch">
+		<value>bank account does not match payer</value>
+	</data>
+	<data name="ntf_BSGPIsNotMatch">
+		<value>bank account does not match receiver</value>
+	</data>
+	<data name="ntf_RSPostavshikIsNotMatch">
+		<value>settlement account does not match supplier</value>
+	</data>
+	<data name="ntf_RSProdavetsIsNotMatch">
+		<value>settlement account does not match vendor</value>
+	</data>
+	<data name="ntf_RSPokupatelIsNotMatch">
+		<value>settlement account does not match customer</value>
+	</data>
+	<data name="ntf_RSPlatelschikIsNotMatch">
+		<value>settlement account does not match payer</value>
+	</data>
+	<data name="ntf_RSPoluchatelIsNotMatch">
+		<value>settlement account does not match receiver</value>
+	</data>
+	<data name="ntf_RSHranitelIsNotAvailable">
+		<value>bank is not available</value>
+	</data>
+	<data name="ntf_RSHranitelIsNotChecked">
+		<value>bank is not checked</value>
+	</data>
+	<data name="ntf_RSHranitelCardIsNotAvailable">
+		<value>bank's data is not available for {0}</value>
+	</data>
+	<data name="ntf_DocHasNotEForm">
+		<value>no operation factors in contract</value>
+	</data>
+	<data name="ntf_DogovorIsNotSignedByAdministrator">
+		<value>e-form of contract is not signed by administrator</value>
+	</data>
+	<data name="ntf_DocIsNotSigned">
+		<value>e-form of document is not signed</value>
+	</data>
+	<data name="ntf_DocIsNotFinished">
+		<value>e-form of document is not finally signed</value>
+	</data>
+	<data name="ESG_Person_Ks">
+		<value>[no loro account]</value>
+	</data>
+	<data name="ESG_Person_Inn">
+		<value>[no INN]</value>
+	</data>
+	<data name="ESG_Person_Kpp">
+		<value>[no KPP]</value>
+	</data>
+	<data name="ESG_Person_Bik">
+		<value>[no BIK]</value>
+	</data>
+	<data name="ESG_Person_Swift">
+		<value>[no SWIFT]</value>
+	</data>
+	<data name="LBL_Ресурс">
+		<value>Resource</value>
+	</data>
+	<data name="LBL_ВыборЕдиницыИзмерения">
+		<value>Unit selection</value>
+	</data>
+	<data name="LBL_ЕдиницаИзмерения">
+		<value>Unit</value>
+	</data>
+	<data name="LBL_Эквивалент">
+		<value>Equivalent</value>
+	</data>
+	<data name="LBL_Количество">
+		<value>Amount</value>
+	</data>
+	<data name="LBL_ЦенаБезНДС">
+		<value>Price without VAT</value>
+	</data>
+	<data name="LBL_СтавкаНДС">
+		<value>VAT</value>
+	</data>
+	<data name="LBL_СуммаБезНДС">
+		<value>Sum without VAT</value>
+	</data>
+	<data name="LBL_НДС">
+		<value>VAT sum</value>
+	</data>
+	<data name="LBL_Всего">
+		<value>Total</value>
+	</data>
+	<data name="LBL_Валюта">
+		<value>Currency</value>
+	</data>
+	<data name="BTN_Подтверждаю">
+		<value>Confirmed</value>
+	</data>
+	<data name="BTN_НаУдаление">
+		<value>For deletion</value>
+	</data>
+	<data name="BTN_Закрыть">
+		<value>Close</value>
+	</data>
+	<data name="TTL_Form_ПозицияПретензии">
+		<value>The position of the claim</value>
+	</data>
+	<data name="LBL_Рус">
+		<value>Rus</value>
+	</data>
+	<data name="LBL_Лат">
+		<value>Lat</value>
+	</data>
+</root>
